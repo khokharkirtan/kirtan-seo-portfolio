@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /includes/
+
+# Update this URL to your live domain when deploying
+Sitemap: http://localhost/seo-portfolio/sitemap.xml

@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Aurem — Project details page (story with sticky facts, gallery).
+   Uses brand tokens (aurem-base) + components. The hero, overview, testimonial,
+   related work and CTA on this page are the service-page widgets.
+   ========================================================================== */
+
+/* ---------- Story ---------- */
+.ah-pstory { z-index: 1; padding: clamp(60px, 10vh, 120px) 0; }
+.ah-pstory__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(40px, 7vw, 140px); margin-top: clamp(40px, 7vh, 72px); align-items: start; }
+.ah-pstory__side--sticky { position: sticky; top: 110px; }
+
+.ah-pfacts { margin: clamp(28px, 4vh, 44px) 0; border-top: 1px solid var(--ah-line); }
+.ah-pfacts > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--ah-line); }
+.ah-pfacts dt { font-size: 12px; font-weight: 600; color: var(--ah-muted); }
+.ah-pfacts dd { margin: 0; font-family: var(--ah-display); font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+
+.ah-pchap { padding: clamp(36px, 6vh, 64px) 0; border-bottom: 1px solid var(--ah-line); }
+.ah-pchap:first-child { padding-top: 0; }
+.ah-pchap:last-child { padding-bottom: 0; border-bottom: 0; }
+.ah-pchap__kicker { margin: 0; font-size: 14px; font-weight: 700; color: var(--ah-ember); }
+.ah-pchap__title { margin: 12px 0 0; max-width: 20ch; font-family: var(--ah-display); font-size: clamp(1.7rem, 2.8vw, 2.8rem); font-weight: 600; line-height: 1.06; letter-spacing: -.04em; }
+.ah-pchap__title em { font-family: var(--ah-serif); font-style: italic; font-weight: 400; color: var(--ah-blush); letter-spacing: -.02em; }
+.ah-pchap__text { margin: 20px 0 0; max-width: 38rem; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.7; color: var(--ah-muted); }
+.ah-pchap__points { list-style: none; margin: 28px 0 0; padding: 0; max-width: 38rem; }
+.ah-pchap__points li { padding: 14px 0; border-top: 1px solid var(--ah-line); font-size: 16px; font-weight: 600; line-height: 1.5; }
+
+/* ---------- Gallery ---------- */
+.ah-pgal { z-index: 1; padding: clamp(60px, 10vh, 120px) 0; }
+.ah-pgal__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) 18px; margin-top: clamp(44px, 7vh, 72px); }
+.ah-pshot { margin: 0; grid-column: span 6; }
+.ah-pshot--full { grid-column: 1 / -1; }
+.ah-pshot--wide { grid-column: span 7; }
+.ah-pshot--narrow { grid-column: span 5; }
+.ah-pshot__img { position: relative; overflow: hidden; height: clamp(280px, 34vw, 580px); border-radius: var(--ah-radius-lg); }
+.ah-pshot--full .ah-pshot__img { height: clamp(260px, 46vw, 820px); }
+.ah-pshot__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--ah-ease), filter .8s; }
+.ah-pshot:hover .ah-pshot__img img { transform: scale(1.05); }
+.ah-pshot__img.ah-duo::before, .ah-pshot__img.ah-duo::after { transition: opacity .8s; }
+.ah-pshot:hover .ah-pshot__img.ah-duo::before, .ah-pshot:hover .ah-pshot__img.ah-duo::after { opacity: 0; }
+.ah-pshot:hover .ah-pshot__img.ah-duo img { filter: none; }
+.ah-pshot__cap { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--ah-muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .ah-pstory__grid { grid-template-columns: 1fr; }
+  .ah-pstory__side--sticky { position: static; }
+}
+@media (max-width: 700px) {
+  .ah-pshot, .ah-pshot--wide, .ah-pshot--narrow { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-pshot__img img, .ah-pshot:hover .ah-pshot__img img { transform: none; transition: none; }
+}

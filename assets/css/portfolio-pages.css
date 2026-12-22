@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Portfolio Inner Pages & Small Polish Styles (Matches Aurem Tokens Exactly)
+   ========================================================================== */
+.pf-page {
+  position: relative;
+  padding: clamp(130px, 14vw, 180px) var(--ah-gutter) clamp(70px, 8vw, 120px);
+  background: var(--ah-ink);
+  color: var(--ah-text);
+  overflow: hidden;
+  min-height: 85vh;
+}
+.pf-page__glow {
+  position: absolute;
+  top: -12%;
+  right: -8%;
+  width: min(680px, 75vw);
+  height: min(680px, 75vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 90, 42, 0.22), rgba(200, 16, 46, 0.1) 42%, transparent 72%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+.pf-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.pf-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ah-muted);
+  margin-bottom: 24px;
+}
+.pf-breadcrumb a:hover { color: var(--ah-gold); }
+.pf-hero-title {
+  font-family: var(--ah-display);
+  font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 0 0 22px;
+  max-width: 16ch;
+}
+.pf-hero-title em {
+  font-family: var(--ah-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ah-ember);
+}
+.pf-lead {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--ah-muted);
+  max-width: 62ch;
+  margin-bottom: 48px;
+}
+
+/* Glass Card Grid */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.pf-grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+}
+.pf-card {
+  position: relative;
+  border: 1px solid var(--ah-line);
+  border-radius: var(--ah-radius-md);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(24, 10, 14, 0.55));
+  padding: clamp(24px, 3vw, 38px);
+  transition: transform 0.4s var(--ah-ease), border-color 0.4s var(--ah-ease);
+}
+.pf-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 197, 143, 0.36);
+}
+.pf-card__num {
+  font-family: var(--ah-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--ah-ember);
+  margin-bottom: 14px;
+  display: block;
+}
+.pf-card__title {
+  font-family: var(--ah-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+.pf-card__text {
+  color: var(--ah-muted);
+  line-height: 1.65;
+  font-size: 0.98rem;
+  margin-bottom: 20px;
+}
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.pf-tag {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ah-line);
+  color: var(--ah-gold);
+  background: rgba(255, 90, 42, 0.06);
+}
+.pf-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.pf-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(247, 239, 233, 0.86);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.pf-list li::before {
+  content: "✦";
+  color: var(--ah-ember);
+  font-size: 11px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* Case Study / Article Image */
+.pf-media {
+  border-radius: var(--ah-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--ah-line);
+  margin: 34px 0 46px;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
+}
+.pf-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pf-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 0 0 42px;
+}
+.pf-metric {
+  border: 1px solid var(--ah-line);
+  border-radius: var(--ah-radius-md);
+  padding: 24px;
+  background: rgba(24, 10, 14, 0.55);
+}
+.pf-metric strong {
+  display: block;
+  font-family: var(--ah-display);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  color: var(--ah-gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.pf-metric span {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ah-muted);
+}
+
+/* Article Body */
+.pf-article-body {
+  max-width: 72ch;
+  display: grid;
+  gap: 22px;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  color: rgba(247, 239, 233, 0.88);
+}
+
+/* Contact Form Layout */
+.pf-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.pf-field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.pf-field label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ah-muted);
+}
+.pf-field input,
+.pf-field select,
+.pf-field textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ah-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--ah-text);
+  font-family: var(--ah-sans);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.pf-field select option {
+  background: #140b0f;
+  color: #f7efe9;
+}
+.pf-field input:focus,
+.pf-field select:focus,
+.pf-field textarea:focus {
+  border-color: var(--ah-ember);
+  background: rgba(255, 90, 42, 0.06);
+}
+.pf-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pf-alert {
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  border: 1px solid var(--ah-line);
+}
+.pf-alert--ok {
+  border-color: rgba(84, 214, 138, 0.45);
+  background: rgba(84, 214, 138, 0.1);
+  color: #c8f9dc;
+}
+.pf-alert--err {
+  border-color: rgba(255, 90, 42, 0.55);
+  background: rgba(255, 90, 42, 0.12);
+  color: #ffd5c8;
+}
+.pf-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .pf-contact-layout { grid-template-columns: 1fr; }
+  .pf-row-2 { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Hero Portrait & Header Clearance Polish (Kirtan's Real Editorial Portrait)
+   ========================================================================== */
+.ah-hero__content {
+  padding-top: clamp(116px, 15vh, 175px) !important;
+}
+.ah-portrait {
+  height: min(80vh, 820px) !important;
+}
+.ah-portrait__frame img {
+  object-position: 50% 18% !important;
+  filter: grayscale(0.25) contrast(1.18) brightness(1.08) !important;
+}
+.ah-portrait__frame::before {
+  background:
+    radial-gradient(75% 60% at 75% 22%, rgba(255, 197, 143, 0.55), transparent 68%),
+    linear-gradient(170deg, rgba(255, 106, 58, 0.58) 0%, rgba(200, 16, 46, 0.65) 48%, rgba(74, 6, 18, 0.72) 85%, rgba(18, 4, 10, 0.9) 100%) !important;
+  mix-blend-mode: soft-light !important;
+}
+.ah-portrait__frame::after {
+  background:
+    linear-gradient(to top, var(--ah-ink) 0%, rgba(7, 6, 10, 0.45) 18%, transparent 45%),
+    radial-gradient(70% 50% at 70% 18%, rgba(255, 197, 143, 0.25), transparent 70%) !important;
+}
+

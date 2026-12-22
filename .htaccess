@@ -1,0 +1,37 @@
+# =========================================================================
+# SEO Portfolio — Apache .htaccess (Dynamic Sitemap, Security & Speed)
+# =========================================================================
+RewriteEngine On
+
+# Route /sitemap.xml to dynamic PHP sitemap generator
+RewriteRule ^sitemap\.xml$ sitemap.xml.php [L]
+
+# Block direct access to sensitive folders/files
+RewriteRule ^(data|includes)/ - [F,L]
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+# Security Headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# GZIP Compression for Better Core Web Vitals
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser Caching for Static Assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+</IfModule>

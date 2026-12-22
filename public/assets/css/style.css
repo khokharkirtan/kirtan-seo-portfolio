@@ -1,0 +1,152 @@
+/*
+Theme Name: Aurem
+Theme URI: http://byteflows.com/wp/gojourn/demo
+Author: byteflows
+Author URI: http://byteflows.com/
+Description: Aurem - Creative Agency & Digital Studio WordPress Theme
+Version: 1.0.4
+Tested up to: 8.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: aurem
+Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
+*/
+
+/* ---------- WordPress generated classes ---------- */
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+.screen-reader-text:focus {
+	background: var(--ah-ink, var(--ah-ink));
+	border-radius: 999px;
+	box-shadow: 0 0 0 2px var(--ah-ember, var(--ah-ember));
+	clip: auto !important;
+	clip-path: none;
+	color: var(--ah-text, var(--ah-text));
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	height: auto;
+	left: 12px;
+	line-height: normal;
+	padding: 14px 22px;
+	text-decoration: none;
+	top: 12px;
+	width: auto;
+	z-index: 100000;
+}
+
+.alignleft {
+	float: left;
+	margin: .4em 1.6em 1.2em 0;
+}
+.alignright {
+	float: right;
+	margin: .4em 0 1.2em 1.6em;
+}
+.aligncenter {
+	clear: both;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+img.alignleft,
+img.alignright,
+img.aligncenter,
+.wp-caption img {
+	height: auto;
+	max-width: 100%;
+}
+@media (max-width: 600px) {
+	.alignleft,
+	.alignright {
+		float: none;
+		margin: 0 0 1.2em;
+	}
+}
+
+.wp-caption {
+	margin-bottom: 1.5em;
+	max-width: 100%;
+}
+.wp-caption-text,
+.gallery-caption,
+.wp-block-image figcaption,
+.wp-block-embed figcaption,
+.wp-block-gallery .blocks-gallery-caption {
+	color: var(--ah-muted, color-mix(in srgb, var(--ah-text) 64%, transparent));
+	font-size: 13px;
+	line-height: 1.5;
+	margin: .8em 0 0;
+	text-align: center;
+}
+.gallery-caption {
+	display: block;
+}
+
+/* A comment by the post's author gets a gold dot after the name. */
+.bypostauthor > article .fn::after,
+.bypostauthor > .comment-body .fn::after {
+	color: var(--ah-gold, var(--ah-gold));
+	content: "\2022";
+	margin-left: .4em;
+}
+
+/* Wide / full alignments in post content (theme support: align-wide). */
+.alignwide {
+	margin-left: calc(50% - min(45vw, 600px));
+	margin-right: calc(50% - min(45vw, 600px));
+	max-width: none;
+	width: auto;
+}
+.alignfull {
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+	max-width: 100vw;
+	width: 100vw;
+}
+
+/* ---------- Aurem block styles (inc/block-editor.php) ---------- */
+
+.wp-block-quote.is-style-aurem-accent {
+	background: linear-gradient(135deg, color-mix(in srgb, var(--ah-ember) 12%, transparent), color-mix(in srgb, var(--ah-crimson) 6%, transparent));
+	border: 0;
+	border-left: 4px solid var(--ah-ember, var(--ah-ember));
+	border-radius: 0 var(--ah-radius-lg, 28px) var(--ah-radius-lg, 28px) 0;
+	padding: 28px 34px;
+}
+.wp-block-quote.is-style-aurem-accent p {
+	font-family: var(--ah-serif, "Instrument Serif", serif);
+	font-size: 1.5em;
+	font-style: italic;
+	line-height: 1.3;
+}
+.wp-block-heading.is-style-aurem-serif {
+	font-family: var(--ah-serif, "Instrument Serif", serif);
+	font-style: italic;
+	font-weight: 400;
+	letter-spacing: -.01em;
+}
+.wp-block-button.is-style-aurem-ghost .wp-block-button__link {
+	background: transparent;
+	border: 1px solid var(--ah-line, color-mix(in srgb, var(--ah-contrast) 12%, transparent));
+	color: var(--ah-text, var(--ah-text));
+}
+.wp-block-button.is-style-aurem-ghost .wp-block-button__link:hover {
+	border-color: var(--ah-ember, var(--ah-ember));
+	color: var(--ah-gold, var(--ah-gold));
+}
+.wp-block-image.is-style-aurem-rounded img {
+	border-radius: var(--ah-radius-lg, 28px);
+}

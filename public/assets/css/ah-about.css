@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Aurem — About section. Uses brand tokens from hero.css (:root --ah-*)
+   and shared components (.ah-btn, .ah-card, .ah-badge, .ah-dot, .ah-grain).
+   ========================================================================== */
+
+.ah-about {
+  z-index: 1;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(100px, 16vh, 190px) 0 0;
+}
+
+/* ---------- Ambient background ---------- */
+.ah-about__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ah-about__glow {
+  position: absolute; width: 60vw; height: 60vw; max-width: 900px; max-height: 900px;
+  left: -18vw; top: 18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ah-crimson) 28%, transparent), transparent);
+  filter: blur(30px);
+}
+.ah-about__glow--2 {
+  left: auto; right: -20vw; top: auto; bottom: 8%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ah-ember) 18%, transparent), transparent);
+}
+.ah-about .ah-grain { z-index: 0; opacity: .06; }
+
+.ah-about__inner {
+  position: relative; z-index: 1;
+  max-width: 1680px; margin: 0 auto;
+  padding: 0 var(--ah-gutter);
+}
+
+/* section head, .ah-label, .ah-rule → components.css */
+
+/* ---------- Statement ---------- */
+.ah-statement {
+  margin-top: clamp(40px, 8vh, 90px);
+  max-width: 1320px;
+  font-family: var(--ah-display);
+  font-variation-settings: "opsz" 96;
+  font-weight: 500;
+  font-size: clamp(2rem, 4.3vw, 4.6rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.ah-statement em {
+  font-family: var(--ah-serif); font-style: italic; font-weight: 400;
+  font-size: 1.08em; letter-spacing: -.01em;
+  color: var(--ah-blush);
+}
+.ah-sw { will-change: opacity; }
+
+.ah-pill {
+  display: inline-grid; place-items: center;
+  vertical-align: middle;
+  height: .82em; margin: -.1em .08em 0;
+  border-radius: 999px;
+  overflow: hidden; position: relative;
+}
+.ah-pill--orb {
+  width: 1.9em;
+  background: var(--ah-wine);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ah-gold) 25%, transparent);
+}
+.ah-pill--orb i {
+  position: absolute; inset: -60%;
+  background: conic-gradient(from 0deg, var(--ah-crimson), var(--ah-ember), var(--ah-gold), var(--ah-crimson));
+  filter: blur(8px);
+  animation: ah-spin 6s linear infinite;
+}
+.ah-pill--star {
+  width: .82em;
+  background: linear-gradient(135deg, var(--ah-ember), var(--ah-crimson));
+  color: var(--ah-text);
+  font-size: 1em; line-height: 1;
+}
+
+/* ---------- Grid ---------- */
+.ah-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(48px, 7vw, 140px);
+  margin-top: clamp(64px, 11vh, 130px);
+  align-items: start;
+}
+
+/* ---------- Visual ---------- */
+.ah-about__visual { position: sticky; top: 110px; }
+.ah-about__arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 78vh;
+  width: 100%;
+  border-radius: 999px 999px var(--ah-radius-lg) var(--ah-radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
+  border: 1px solid var(--ah-line);
+  background:
+    radial-gradient(60% 45% at 50% 42%, color-mix(in srgb, var(--ah-crimson) 35%, transparent), transparent 70%),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ah-contrast) 3.5%, transparent) 0 1px, transparent 1px 44px),
+    linear-gradient(180deg, var(--ah-t-160a0e, #160a0e), var(--ah-ink));
+}
+.ah-about__arch.ah-no-webgl::after {
+  content: ""; position: absolute; left: 20%; right: 20%; top: 22%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--ah-gold), var(--ah-ember) 30%, var(--ah-crimson) 60%, var(--ah-wine));
+}
+.ah-about-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.ah-about__arch-label {
+  position: absolute; left: 28px; bottom: 22px; z-index: 2;
+  display: grid; line-height: 1;
+}
+.ah-about__arch-label span {
+  font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--ah-muted);
+}
+.ah-about__arch-label strong {
+  font-family: var(--ah-display); font-weight: 700;
+  font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+  padding: 0 .06em .04em 0;
+  background: linear-gradient(180deg, var(--ah-gold), var(--ah-ember) 55%, var(--ah-crimson));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.ah-about__float {
+  position: absolute; z-index: 3;
+  right: -28px; bottom: 16%;
+  width: clamp(220px, 17vw, 270px);
+}
+.ah-about__float .ah-card__in { padding: 16px 18px; }
+.ah-about__float-kicker {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ah-muted);
+}
+.ah-ticker { height: 1.6em; overflow: hidden; margin-top: 10px; font-size: 16px; }
+.ah-ticker__list li { height: 1.6em; line-height: 1.6em; white-space: nowrap; color: var(--ah-muted); }
+.ah-ticker__list strong { color: var(--ah-text); font-family: var(--ah-display); font-weight: 700; margin-right: 6px; }
+
+.ah-about__badge { left: auto; right: 8%; top: -34px; }
+.ah-badge__core--star { font-size: 20px; line-height: 1; color: var(--ah-text); }
+
+/* ---------- Content ---------- */
+.ah-about__content { padding-top: 8px; }
+.ah-about__lead {
+  max-width: 36rem;
+  font-size: clamp(17px, 1.35vw, 21px); line-height: 1.65;
+  color: var(--ah-muted);
+}
+
+.ah-values { margin-top: clamp(36px, 6vh, 56px); border-top: 1px solid var(--ah-line); }
+.ah-value {
+  position: relative;
+  display: grid; grid-template-columns: 64px 1fr 48px; align-items: center; gap: 12px;
+  padding: 28px 8px 28px 0;
+  /* bottom rule drawn by GSAP via background-size */
+  background: linear-gradient(var(--ah-line), var(--ah-line)) left bottom / 100% 1px no-repeat;
+  cursor: default;
+}
+.ah-value::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ah-ember) 14%, transparent), color-mix(in srgb, var(--ah-crimson) 0%, transparent) 80%);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform .6s var(--ah-ease);
+}
+.ah-value:hover::before { transform: scaleY(1); }
+.ah-value__num {
+  font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--ah-ember);
+  padding-left: 4px;
+}
+.ah-value__title {
+  font-family: var(--ah-display); font-weight: 600;
+  font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -.03em; line-height: 1.15;
+  transition: transform .6s var(--ah-ease), color .4s;
+}
+.ah-value__text {
+  margin-top: 6px; max-width: 30rem;
+  font-size: 15px; line-height: 1.6; color: var(--ah-muted);
+  transition: transform .6s var(--ah-ease);
+}
+.ah-value:hover .ah-value__title { transform: translateX(10px); color: var(--ah-blush); }
+.ah-value:hover .ah-value__text { transform: translateX(10px); }
+.ah-value__icon {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--ah-line);
+  transition: background-color .4s, border-color .4s, transform .6s var(--ah-ease);
+}
+.ah-value__icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ah-value:hover .ah-value__icon { background: var(--ah-ember); border-color: var(--ah-ember); transform: rotate(45deg); }
+
+/* ---------- Stats ---------- */
+.ah-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(40px, 7vh, 64px);
+}
+.ah-stat { padding: 0 20px; border-left: 1px solid var(--ah-line); }
+.ah-stat:first-child { padding-left: 0; border-left: 0; }
+.ah-stat__num {
+  font-family: var(--ah-display); font-weight: 600;
+  font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1; letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+.ah-stat__num sup { font-size: .38em; color: var(--ah-ember); vertical-align: 1.1em; margin-left: 4px; letter-spacing: 0; }
+.ah-stat__label { margin-top: 10px; font-size: 14px; color: var(--ah-muted); }
+
+/* ---------- CTA ---------- */
+.ah-about__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: clamp(40px, 7vh, 60px); }
+/* .ah-link → components.css */
+
+/* ---------- Capabilities band ---------- */
+.ah-band {
+  position: relative;
+  margin-top: clamp(110px, 18vh, 220px);
+  padding: 40px 0 clamp(100px, 16vh, 180px);
+}
+.ah-band__row {
+  width: 112%; margin-left: -6%;
+  padding: 20px 0;
+  transform: rotate(-3deg);
+  background: linear-gradient(90deg, var(--ah-crimson), var(--ah-ember) 50%, var(--ah-crimson));
+  color: var(--ah-ink);
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--ah-ember) 60%, transparent);
+  overflow: hidden;
+}
+.ah-band__row--alt {
+  position: relative; z-index: -1;
+  margin-top: -36px;
+  transform: rotate(2.5deg);
+  background: var(--ah-ink-2);
+  color: var(--ah-blush);
+  border-block: 1px solid var(--ah-line);
+  box-shadow: none;
+}
+.ah-band__track {
+  display: flex; align-items: center; gap: clamp(24px, 3vw, 48px);
+  width: max-content;
+  font-family: var(--ah-display); font-weight: 700;
+  font-size: clamp(1.8rem, 4.2vw, 4rem);
+  letter-spacing: -.035em; line-height: 1;
+  white-space: nowrap;
+  will-change: transform;
+}
+.ah-band__track b { font-size: .5em; font-weight: 400; }
+.ah-band__row--alt .ah-band__track {
+  font-family: var(--ah-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em;
+}
+.ah-band__row--alt .ah-band__track b { color: var(--ah-ember); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .ah-about__grid { grid-template-columns: 1fr; }
+  .ah-about__visual { position: relative; top: auto; max-width: 520px; width: 100%; margin: 0 auto; }
+  .ah-about__float { right: -12px; }
+}
+
+@media (max-width: 640px) {
+  .ah-about__head { grid-template-columns: auto 1fr; }
+  .ah-about__head .ah-label:last-child { display: none; }
+  .ah-statement { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+  .ah-about__float { right: 8px; bottom: 10%; }
+  .ah-about__badge { width: 100px; height: 100px; right: 4%; top: -24px; }
+  .ah-value { grid-template-columns: 44px 1fr; }
+  .ah-value__icon { display: none; }
+  .ah-stat { padding: 0 12px; }
+  .ah-stat__label { font-size: 12px; }
+  .ah-band__row--alt { margin-top: -40px; }
+}

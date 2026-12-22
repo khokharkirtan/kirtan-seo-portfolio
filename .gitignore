@@ -1,0 +1,6 @@
+# Local / private files
+/data/inquiries.json
+.env
+*.log
+.DS_Store
+Thumbs.db
